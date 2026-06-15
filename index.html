@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sound Space: Liverpool</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: #111111;
+      --text: #f8f0dd;
+      --muted: #cfc5aa;
+      --gold: #f6b800;
+      --line: #333333;
+      --grey1: #23272c;
+      --grey2: #4a4f55;
+      --grey3: #70777f;
+      --grey4: #9ca1a7;
+      --grey5: #cfd1d4;
+      --grey6: #5b626a;
+      --grey7: #858b92;
+      --grey8: #343940;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 82% 12%, rgba(246,184,0,.16), transparent 24%),
+        linear-gradient(180deg, #000 0%, #080808 60%, #111 100%);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+
+    .sheet {
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      overflow: hidden;
+      background: rgba(10,10,10,.92);
+      box-shadow: 0 26px 80px rgba(0,0,0,.55);
+    }
+
+    header {
+      padding: 36px clamp(24px, 5vw, 54px);
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 84% 28%, rgba(246,184,0,.18) 0 18%, transparent 19%),
+        linear-gradient(135deg, #000 0%, #080808 58%, #191200 100%);
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 22px;
+      padding: 8px 13px;
+      border: 1px solid rgba(246,184,0,.45);
+      border-radius: 999px;
+      background: rgba(246,184,0,.10);
+      color: #ffe59c;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(56px, 11vw, 118px);
+      line-height: .82;
+      letter-spacing: -.085em;
+      text-transform: uppercase;
+      font-weight: 1000;
+    }
+
+    .gold { color: var(--gold); }
+
+    .conflict span {
+      display: inline-block;
+      text-shadow: 0 2px 0 rgba(0,0,0,.35), 0 0 18px rgba(255,255,255,.05);
+    }
+
+    .conflict span:nth-child(1) { color: var(--grey1); }
+    .conflict span:nth-child(2) { color: var(--grey2); }
+    .conflict span:nth-child(3) { color: var(--grey3); }
+    .conflict span:nth-child(4) { color: var(--grey4); }
+    .conflict span:nth-child(5) { color: var(--grey5); }
+    .conflict span:nth-child(6) { color: var(--grey6); }
+    .conflict span:nth-child(7) { color: var(--grey7); }
+    .conflict span:nth-child(8) { color: var(--grey8); }
+
+    .brand {
+      margin-top: 24px;
+      font-size: clamp(34px, 5vw, 62px);
+      line-height: .95;
+      font-weight: 1000;
+      letter-spacing: -.06em;
+    }
+
+    .sub {
+      margin-top: 10px;
+      color: #ffe59c;
+      font-size: clamp(18px, 2vw, 28px);
+      font-weight: 850;
+      letter-spacing: -.025em;
+    }
+
+    .intro {
+      margin-top: 22px;
+      max-width: 840px;
+      font-size: clamp(18px, 2vw, 23px);
+      font-weight: 650;
+      color: #fff7df;
+    }
+
+    main {
+      padding: clamp(22px, 4vw, 42px);
+    }
+
+    section {
+      margin-bottom: 22px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(180deg, #181818 0%, #111 100%);
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 3vw, 40px);
+      line-height: 1.05;
+      letter-spacing: -.045em;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      color: var(--gold);
+      font-size: 22px;
+    }
+
+    p { margin: 0 0 12px; }
+    p:last-child { margin-bottom: 0; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .card {
+      padding: 16px;
+      border: 1px solid rgba(246,184,0,.25);
+      border-radius: 18px;
+      background: #0e0e0e;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 12px 16px;
+      border: 1px solid rgba(246,184,0,.55);
+      border-radius: 999px;
+      background: rgba(246,184,0,.12);
+      color: #ffe59c;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    footer {
+      padding: 18px 24px 24px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="sheet">
+      <header>
+        <div class="tag">Sound Space: Toolkit</div>
+
+        <h1>
+          <span>More</span><br>
+          <span class="gold">Music</span><br>
+          <span>Less</span><br>
+          <span class="conflict">
+            <span>C</span><span>o</span><span>n</span><span>f</span><span>l</span><span>i</span><span>c</span><span>t</span>
+          </span>
+        </h1>
+
+        <div class="brand">Sound Space: Liverpool</div>
+        <div class="sub">Acoustic innovation for music and community.</div>
+
+        <p class="intro">
+          Sound Space turns decades of acoustic consultancy and music experience into practical tools that help people understand sound and keep music thriving in communities.
+        </p>
+      </header>
+
+      <main>
+        <section>
+          <h2>First live project: Sound Space: Toolkit</h2>
+          <p>
+            Sound Space: Toolkit helps people understand sound better, make better decisions and keep music thriving in communities with less avoidable conflict.
+          </p>
+          <p>
+            It is for people making, hosting, managing and living around music — musicians, studios, venues, community projects, creative spaces, landlords and neighbours.
+          </p>
+          <p>
+            The first version is a simple live concept page and feedback route. It is here to explain the idea, start useful conversations and learn what people actually need.
+          </p>
+        </section>
+
+        <section>
+          <h2>Toolkit modules</h2>
+          <div class="grid">
+            <div class="card">
+              <h3>Level Check</h3>
+              <p>Understand how loud music is, what it means for hearing exposure, and when protection or level control is needed.</p>
+            </div>
+            <div class="card">
+              <h3>Space Check</h3>
+              <p>Understand whether a home, room, studio, venue or creative space is suitable for the music use being planned.</p>
+            </div>
+            <div class="card">
+              <h3>Community Sound Check</h3>
+              <p>Understand how sound may affect neighbours, shared users and the wider community, and what can be done before it becomes conflict.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Get involved</h2>
+          <p>
+            Are you a musician, producer, studio, venue, community music project, creative-space operator, landlord, neighbour or someone dealing with sound in a shared building?
+          </p>
+          <p>
+            Sound Space is looking for real examples, useful questions and honest feedback to shape the first Toolkit.
+          </p>
+          <a class="button" href="mailto:hello@qios.life?subject=Sound%20Space%20feedback">Share feedback</a>
+        </section>
+
+        <section>
+          <h2>Who is behind it?</h2>
+          <p>
+            Sound Space is being developed by Ben Bielicki, combining professional acoustic consultancy experience with practical understanding of music, studios, rehearsal spaces, venues and community sound issues.
+          </p>
+          <p>
+            This first page is a starting point. The aim is to build the project through feedback, testing and future collaborations.
+          </p>
+        </section>
+      </main>
+
+      <footer>
+        Sound Space: Liverpool • Acoustic innovation for music and community
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
